@@ -37,3 +37,14 @@ read should be written as a short method (`read() { return this.label; }`) becau
 ## Sorting
 
 Without the copy, `list.sort()` sorted the real records array in place, so after choosing Highest percentage `records[0].id` was 10 instead of 1: changing the view changed the data, which is why visibleRecords always sorts a copy (`[...records]`).
+
+## Validator tests in the Console (Task 5)
+
+| Console input | Result |
+|---------------|--------|
+| `rules.course("cit331")` | `""` (valid, lowercase is upper-cased first) |
+| `rules.course("CIT3315")` | `"Use a course code like CIT331 (3 or 4 letters, then 3 digits)."` |
+| `rules.total("0")` | `"Total marks must be a whole number from 1 to 200."` |
+| `validateRecord({ course: "CIT331", type: "Quiz", obtained: "12", total: "10", date: "2026-01-01" })` | `{obtained: "Marks obtained cannot be more than the total."}` |
+
+The validators work before any form code exists because they are pure functions.
