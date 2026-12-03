@@ -10,3 +10,9 @@
 | Order of D1 to D5 | D1, D2, D3, D5, then D4 one second later | D1, D2, D3, D5, D4 (D4 after one second) |
 
 other() started at 1 while nextId() kept counting because every call of makeCounter creates its own private count variable: nextId's count started at 100 and is remembered between calls by the closure, while other has a separate count that started at 0.
+
+## Hoisting
+
+Error message: `Uncaught ReferenceError: Cannot access 'isPass' before initialization`
+
+A function declaration (percent) is hoisted with its body, so it can be called before the line where it is written; an arrow function stored in a const (isPass) is in the "temporal dead zone" until its line runs, so calling it earlier throws a ReferenceError.
