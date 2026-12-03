@@ -48,3 +48,14 @@ Without the copy, `list.sort()` sorted the real records array in place, so after
 | `validateRecord({ course: "CIT331", type: "Quiz", obtained: "12", total: "10", date: "2026-01-01" })` | `{obtained: "Marks obtained cannot be more than the total."}` |
 
 The validators work before any form code exists because they are pure functions.
+
+## Form tests (Task 5)
+
+| Test | Result |
+|------|--------|
+| Add record with an empty form | Five error messages, red borders, focus moves to Course code |
+| cit999, Quiz, 12 / 10, date in 2099 | Course accepted; "Marks obtained cannot be more than the total."; "Pick a date that is not in the future." |
+| Marks fixed to 9, past date, Add | "Record added.", form clears, Records = 13, CIT999 row in the table |
+| Tab out of an invalid field | Its message appears on blur |
+| `<b>x</b>` as course code | Rejected by the course rule, no HTML gets in |
+| Reload | New record is gone (nothing saved yet, fixed in Task 6) |
