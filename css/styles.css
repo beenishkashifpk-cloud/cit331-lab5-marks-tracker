@@ -1,7 +1,7 @@
 :root {
   --navy: #0b1f3a;
   --blue: #1e56d6;
-  --green: #0f9d78;
+  --green: #0a7a5a;
   --red: #b3261e;
   --bg: #f5f6f4;
   --line: #d8dcd6;
@@ -111,7 +111,7 @@ tbody tr:nth-child(even) { background: #fafbfa; }
 .badge[data-grade="A"] { background: var(--green); }
 .badge[data-grade="B"] { background: var(--blue); }
 .badge[data-grade="C"] { background: #7a52c7; }
-.badge[data-grade="D"] { background: #b9770e; }
+.badge[data-grade="D"] { background: #945700; }
 .badge[data-grade="F"] { background: var(--red); }
 .remove {
   font: inherit;
