@@ -59,3 +59,7 @@ The validators work before any form code exists because they are pure functions.
 | Tab out of an invalid field | Its message appears on blur |
 | `<b>x</b>` as course code | Rejected by the course rule, no HTML gets in |
 | Reload | New record is gone (nothing saved yet, fixed in Task 6) |
+
+## Validation
+
+Removing novalidate hands checking to the browser: for any built-in constraint it fails (for example a decimal in Total marks, which breaks the default step of 1) it shows its own pop-up bubble and blocks the submit, so our code never runs and our accessible messages are skipped. (Our inputs have no required attribute, so a completely empty form still reaches our JavaScript.) That is why novalidate stays on. The anchors ^ and $ force the whole value to match the pattern from start to end; without ^ the regex only needs to find a match at the end, so 123CIT331 was accepted, and with ^ put back it is rejected again.
