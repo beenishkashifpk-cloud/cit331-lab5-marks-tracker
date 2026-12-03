@@ -75,3 +75,12 @@ Removing novalidate hands checking to the browser: for any built-in constraint i
 | Array with `"obtained": "x"` in record 1 | "Record 1 is not valid. Nothing was imported." |
 | Export, Clear all, paste back, Import | All records return, ids renumbered from 1 |
 | Clear all, then Load sample data | "No records to show." with zero stats, then the 12 sample records |
+
+## Storage and security
+
+1. Why did the hostile record not appear?
+   loadRecords filters every stored item through isValidRecord, which runs the same validators as the form. The course `<img src=x onerror=...>` fails the course-code regular expression, so that record was thrown away and only the valid CIT331 record was drawn. Broken JSON (`{broken`) was caught by try/catch, logged as "Saved data is broken:" and the page fell back to the sample data.
+2. Which two defences protected you?
+   Validating data when it is loaded (never trusting localStorage, because the user can edit it), and drawing every cell with textContent instead of innerHTML, so even if bad text got through it would be shown as plain text and never run as HTML or script (the demo showed textContent printing `<b>hi</b>` literally while innerHTML made it bold).
+3. Why is validating on the client alone never enough?
+   Anyone can open DevTools, switch off or change our JavaScript, edit localStorage or send requests directly, so client-side checks are only for a good user experience; a real application must validate again on the server.
