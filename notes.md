@@ -16,3 +16,7 @@ other() started at 1 while nextId() kept counting because every call of makeCoun
 Error message: `Uncaught ReferenceError: Cannot access 'isPass' before initialization`
 
 A function declaration (percent) is hoisted with its body, so it can be called before the line where it is written; an arrow function stored in a const (isPass) is in the "temporal dead zone" until its line runs, so calling it earlier throws a ReferenceError.
+
+## this
+
+read should be written as a short method (`read() { return this.label; }`) because an arrow function has no this of its own; it takes this from the surrounding code (the global scope), so this.label is undefined instead of "arrow".
