@@ -33,3 +33,7 @@ read should be written as a short method (`read() { return this.label; }`) becau
    SyntaxError (JSON requires double quotes around keys and strings).
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
    JSON.stringify turns an array or object into a JSON string that localStorage can store, and JSON.parse turns that string back into a real array or object when we load it.
+
+## Sorting
+
+Without the copy, `list.sort()` sorted the real records array in place, so after choosing Highest percentage `records[0].id` was 10 instead of 1: changing the view changed the data, which is why visibleRecords always sorts a copy (`[...records]`).
