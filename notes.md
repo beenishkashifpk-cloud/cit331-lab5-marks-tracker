@@ -20,3 +20,16 @@ A function declaration (percent) is hoisted with its body, so it can be called b
 ## this
 
 read should be written as a short method (`read() { return this.label; }`) because an arrow function has no this of its own; it takes this from the surrounding code (the global scope), so this.label is undefined instead of "arrow".
+
+## Objects and JSON (Task 2)
+
+1. G2 and G3 look similar. Why did only G3 change the original object?
+   G2 used spread (`{ ...record }`), which builds a new object, so changing the copy left record alone. In G3, `same = record` only copied the reference, so same and record are two names for one object and changing one changes the other.
+2. Why is F2 undefined, and how would you fix it?
+   read is an arrow function, and arrow functions do not get their own this, so this is the global object, which has no label. Writing it as a method, `read() { return this.label; }`, makes this the broken object and returns "arrow".
+3. When is ?? better than || ?
+   When a falsy value such as 0 or "" is a real, valid value. ?? only replaces null or undefined, so a mark of 0 is kept, while || would replace 0 with the default.
+4. Which error name did JSON.parse produce for single-quoted text?
+   SyntaxError (JSON requires double quotes around keys and strings).
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+   JSON.stringify turns an array or object into a JSON string that localStorage can store, and JSON.parse turns that string back into a real array or object when we load it.
