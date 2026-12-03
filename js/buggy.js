@@ -46,12 +46,16 @@ function withMarks(record, marks) {
 
 // Bug 9
 function parseOrEmpty(text) {
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return [];
+  }
 }
 
 // Bug 10
 function isCourseCode(code) {
-  return /[A-Z]{3}\d{3}/.test(code);
+  return /^[A-Z]{3}\d{3}$/.test(code);
 }
 
 // ---------------- Tests: do not edit below this line ----------------

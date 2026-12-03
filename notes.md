@@ -97,3 +97,7 @@ Removing novalidate hands checking to the browser: for any built-in constraint i
 | 6 | `removeId` gave `[{"id":1},{"id":1}]` | `item.id = id` assigns instead of comparing, so it changes every item and the result (1) is truthy, so every item is kept | Compare with `item.id !== id` |
 | 7 | `cheapNames` gave `undefined` | `forEach` always returns undefined; it does not build a new array | Used `.map(i => i.name)` after the filter |
 | 8 | `withMarks` gave `[9,9]` | `const copy = record` copies the reference, not the object, so the original changed too | Made a real copy with spread: `return { ...record, obtained: marks };` |
+| 9 | `parseOrEmpty("not json")` gave "ERROR: Unexpected token ..." | `JSON.parse` throws a SyntaxError on invalid text and nothing caught it | Wrapped it in `try/catch` and return `[]` in the catch |
+| 10 | `isCourseCode` gave `[true,true]`, so "CIT3315" passed | Without `^` and `$` the pattern only has to match part of the text | Anchored it: `/^[A-Z]{3}\d{3}$/` |
+
+Result after all fixes: **10 of 10 tests pass**.
