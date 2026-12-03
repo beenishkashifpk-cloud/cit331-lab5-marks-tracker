@@ -84,3 +84,12 @@ Removing novalidate hands checking to the browser: for any built-in constraint i
    Validating data when it is loaded (never trusting localStorage, because the user can edit it), and drawing every cell with textContent instead of innerHTML, so even if bad text got through it would be shown as plain text and never run as HTML or script (the demo showed textContent printing `<b>hi</b>` literally while innerHTML made it bold).
 3. Why is validating on the client alone never enough?
    Anyone can open DevTools, switch off or change our JavaScript, edit localStorage or send requests directly, so client-side checks are only for a good user experience; a real application must validate again on the server.
+
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | `double(4)` returned `undefined` instead of 8 | The arrow function has curly braces but no `return`, so it calculates n * 2 and throws the result away | Removed the braces: `const double = (n) => n * 2;` |
+| 2 | `sortNumbers` gave `[1,10,100,9]` | `sort()` with no compare function turns numbers into text and sorts them alphabetically | Added a numeric compare: `.sort((a, b) => a - b)` |
+| 3 | `isPass(50)` gave `false` | `>` leaves out exactly 50, but 50% is a pass | Changed to `percentage >= 50` |
+| 4 | `total([1, 2, 3])` gave `null` (NaN) | `i <= numbers.length` runs one extra time and reads `numbers[3]`, which is undefined, and 6 + undefined is NaN | Changed the condition to `i < numbers.length` |
