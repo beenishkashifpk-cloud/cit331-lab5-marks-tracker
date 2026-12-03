@@ -19,4 +19,4 @@ HTML5, CSS3 and JavaScript. No frameworks.
 
 ## Author
 
-Beenish Kashif, Roll No. 24L-BSCS-0020
+Beenish Kashif, Roll No. 24l-BSCS-0020
