@@ -7,6 +7,6 @@
 | C3 | 1 | 1 |
 | C4 | true | true |
 | C5 | false | false |
-| Order of D1 to D5 | ... | ... |
+| Order of D1 to D5 | D1, D2, D3, D5, then D4 one second later | D1, D2, D3, D5, D4 (D4 after one second) |
 
 other() started at 1 while nextId() kept counting because every call of makeCounter creates its own private count variable: nextId's count started at 100 and is remembered between calls by the closure, while other has a separate count that started at 0.
