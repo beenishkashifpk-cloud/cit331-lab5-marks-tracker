@@ -93,3 +93,7 @@ Removing novalidate hands checking to the browser: for any built-in constraint i
 | 2 | `sortNumbers` gave `[1,10,100,9]` | `sort()` with no compare function turns numbers into text and sorts them alphabetically | Added a numeric compare: `.sort((a, b) => a - b)` |
 | 3 | `isPass(50)` gave `false` | `>` leaves out exactly 50, but 50% is a pass | Changed to `percentage >= 50` |
 | 4 | `total([1, 2, 3])` gave `null` (NaN) | `i <= numbers.length` runs one extra time and reads `numbers[3]`, which is undefined, and 6 + undefined is NaN | Changed the condition to `i < numbers.length` |
+| 5 | `average([])` gave "ERROR: Reduce of empty array with no initial value" | `reduce` with no starting value throws on an empty array | Return 0 when the array is empty and give reduce a starting value of 0 |
+| 6 | `removeId` gave `[{"id":1},{"id":1}]` | `item.id = id` assigns instead of comparing, so it changes every item and the result (1) is truthy, so every item is kept | Compare with `item.id !== id` |
+| 7 | `cheapNames` gave `undefined` | `forEach` always returns undefined; it does not build a new array | Used `.map(i => i.name)` after the filter |
+| 8 | `withMarks` gave `[9,9]` | `const copy = record` copies the reference, not the object, so the original changed too | Made a real copy with spread: `return { ...record, obtained: marks };` |

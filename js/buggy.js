@@ -25,24 +25,23 @@ function total(numbers) {
 
 // Bug 5
 function average(numbers) {
-  return numbers.reduce((sum, n) => sum + n) / numbers.length;
+  if (numbers.length === 0) return 0;
+  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 }
 
 // Bug 6
 function removeId(list, id) {
-  return list.filter(item => item.id = id);
+  return list.filter(item => item.id !== id);
 }
 
 // Bug 7
 function cheapNames(items) {
-  return items.filter(i => i.price < 100).forEach(i => i.name);
+  return items.filter(i => i.price < 100).map(i => i.name);
 }
 
 // Bug 8
 function withMarks(record, marks) {
-  const copy = record;
-  copy.obtained = marks;
-  return copy;
+  return { ...record, obtained: marks };
 }
 
 // Bug 9
