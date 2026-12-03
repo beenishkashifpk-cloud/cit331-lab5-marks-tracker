@@ -1,5 +1,7 @@
 # Marks Tracker
 
+Live site: https://beenishkashifpk-cloud.github.io/cit331-lab5-marks-tracker/
+
 A small JavaScript application that records assessment marks.
 
 Built for CIT331 Web Technologies, Lab 5.
