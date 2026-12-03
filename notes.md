@@ -1,0 +1,12 @@
+## Predictions (Task 1)
+
+| Line | My prediction | Actual |
+|------|---------------|--------|
+| C1 | 101 | 101 |
+| C2 | 102 | 102 |
+| C3 | 1 | 1 |
+| C4 | true | true |
+| C5 | false | false |
+| Order of D1 to D5 | ... | ... |
+
+other() started at 1 while nextId() kept counting because every call of makeCounter creates its own private count variable: nextId's count started at 100 and is remembered between calls by the closure, while other has a separate count that started at 0.

@@ -43,3 +43,24 @@ show("B1", describe("CIT331"));
 show("B2", describe("CIT331", "Midterm"));
 show("B3", describe("CIT331", "Lab", "late", "bonus"));
 show("B4", sumAll(10, 20, 30));
+
+// ---------- C. Closures and function factories ----------
+function makeCounter(start = 0) {
+  let count = start;
+  return () => ++count;
+}
+
+const nextId = makeCounter(100);
+show("C1", nextId());
+show("C2", nextId());
+const other = makeCounter();
+show("C3", other());
+
+function passMark(mark) {
+  return (pct) => pct >= mark;
+}
+
+const passUni = passMark(50);
+const passHonours = passMark(80);
+show("C4", passUni(65));
+show("C5", passHonours(65));
